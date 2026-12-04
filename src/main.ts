@@ -1,5 +1,8 @@
 // 红烧肉 · Red-Braised Pork Belly — Day 4 of Advent of AI Slop, "Cooking a dish".
 // Cooked and coded by Kimi, a Chinese AI model from Moonshot AI (月之暗面).
+import { initCaramelGame } from './caramel';
+import { initCertificate } from './certificate';
+import { initFun } from './fun';
 
 const app = document.querySelector<HTMLElement>('#app');
 if (app === null) throw new Error('Missing #app in index.html');
@@ -576,6 +579,14 @@ const pageCss = `
   .enjoy .zh { font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif; font-size: 1.7rem; }
   .credits { margin: 0.6rem auto 0; max-width: 620px; font-size: 0.88rem; color: var(--ink-soft); }
 
+  .section-intro {
+    max-width: 620px;
+    margin: -0.6rem auto 1.8rem;
+    text-align: center;
+    color: var(--ink-soft);
+  }
+  .section-intro span[lang='zh'] { display: block; margin-top: 0.3rem; }
+
   /* ---------- reveal on scroll ---------- */
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal.visible { opacity: 1; transform: none; }
@@ -669,6 +680,33 @@ const html = `
     </div>
   </section>
 
+  <section id="play">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="zh-title" lang="zh">露一手</span>
+        <span class="en-title">Try it yourself</span>
+        <div class="divider">◆</div>
+      </div>
+      <p class="section-intro reveal">Think step three looked easy? 炒糖色 walks a knife-edge between pale and
+      burnt. Hold the flame, watch the colour, and drop the pork at the perfect amber.
+      <span lang="zh">看看你有没有掌勺的天赋！</span></p>
+      <div id="caramel-game" class="reveal"></div>
+    </div>
+  </section>
+
+  <section id="graduation">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="zh-title" lang="zh">出师</span>
+        <span class="en-title">Graduation</span>
+        <div class="divider">◆</div>
+      </div>
+      <p class="section-intro reveal">Seven steps studied, one dish mastered. Time to make it official — stamp the
+      seal and take the title home. <span lang="zh">学艺已成，盖章为证！</span></p>
+      <div id="certificate" class="reveal"></div>
+    </div>
+  </section>
+
   <footer>
     <div class="wrap">
       ${sealSvg}
@@ -683,6 +721,12 @@ const style = document.createElement('style');
 style.textContent = pageCss;
 document.head.appendChild(style);
 app.innerHTML = html;
+
+const caramelMount = document.querySelector<HTMLElement>('#caramel-game');
+if (caramelMount !== null) initCaramelGame(caramelMount);
+const certificateMount = document.querySelector<HTMLElement>('#certificate');
+if (certificateMount !== null) initCertificate(certificateMount);
+initFun(document.body);
 
 // Reveal cards as they scroll into view.
 const revealTargets = document.querySelectorAll<HTMLElement>('.reveal');
