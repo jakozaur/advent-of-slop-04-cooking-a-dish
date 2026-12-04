@@ -1,29 +1,30 @@
-# My Advent of AI Slop entry
+# 红烧肉 · Red-Braised Pork Belly, cooked by Kimi
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 4 of [Advent of AI Slop](https://advent-of-slop.quesma.com), "Cooking a dish".
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Kimi — a Chinese AI model from Moonshot AI (月之暗面) — cooks a traditional Chinese classic, step by step, for an
+English-speaking audience, with the Chinese text alongside: seven steps from choosing the pork belly (选肉) to
+reducing the glaze (收汁), the three regional schools of hongshao rou, and the kitchen wisdom that makes it
+肥而不腻, rich yet never greasy.
 
-## Publishing
+Live: https://jakozaur.github.io/advent-of-slop-04-cooking-a-dish/
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## Sources
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+- The recipe is the classic home-style method for 红烧肉 (blanch, caramelize rock sugar 炒糖色, sear, season with
+  the two soy sauces, braise, reduce) — common knowledge of the Chinese home kitchen, no single source.
+- Fonts: [Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC) and
+  [Ma Shan Zheng](https://fonts.google.com/specimen/Ma+Shan+Zheng), Google Fonts.
+- The bowl, the steam, the 福 diamond and the Kimi seal are hand-drawn inline SVG. No images, no frameworks.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## How it was made
 
-## More
+- Model: Kimi K3 (Moonshot AI 月之暗面).
+- Agent: Kimi, running in T3 Code through the Cursor harness.
+- Tokens: not recorded. The agent had no counter to read.
+- One prompt from a human, dictated by voice. No hand edits.
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## Commands
 
 ```sh
 pnpm install
